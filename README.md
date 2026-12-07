@@ -1,14 +1,10 @@
-# Optimization Lab · FDSA, SPSA and confidence intervals
+# FDSA & SPSA · Optimization Lab
 
 [Open the live lab](https://jtzach.github.io/FDSA-SPSA/)
 
 An interactive companion to Ioannis Tzachristas’s TUM lecture on stochastic approximation for transportation model calibration, based on the presentation slides of Qinglong Lu. The homepage features the instructor’s sketch by Vletsas.
 
 ## Use it in class
-
-The [confidence interval lab](https://jtzach.github.io/FDSA-SPSA/#confidence) follows Ioannis Tzachristas’s lecture based on Vishal Mahajan’s teaching material. Sample simulated Munich incomes, shade a [normal curve](https://jtzach.github.io/FDSA-SPSA/#normal), compare [transport surveys](https://jtzach.github.io/FDSA-SPSA/#cases) and [plan a sample](https://jtzach.github.io/FDSA-SPSA/#planner). The [12 exercises](https://jtzach.github.io/FDSA-SPSA/#exercises) include hints and worked solutions. [Downloads](https://jtzach.github.io/FDSA-SPSA/#downloads) include the confidence intervals lecture, both Important Distributions decks, and the optimization slides in PDF and PowerPoint.
-
-### Optimization experiments
 
 Start by moving the orange ball toward the lower of two readings. Each experiment has a 45-second guided demo, pause and replay, manual controls, a short introduction and a formula.
 

@@ -68,16 +68,15 @@
     }
   ];
 
-  function quiz(questions, intervals) {
-    const attempts = questions.map(() => ({ value: '', status: '', explanation: false }));
-    let current = 0;
-    return function practice(el) {
+  const attempts = questions.map(() => ({ value: '', status: '', explanation: false }));
+  let current = 0;
+
+  function practice(el) {
     const listeners = new AbortController();
     const { signal } = listeners;
     el.innerHTML = `
       <section class="study-page study-practice">
-        <header class="study-heading"><h1>${intervals ? 'Confidence interval exercises' : 'Optimization questions'}</h1>
-        <a class="ci-switch" href="${intervals?'#practice':'#exercises'}">${intervals?'Optimization questions':'Confidence interval exercises'} →</a></header>
+        <header class="study-heading"><h1>Check your understanding</h1></header>
         <div class="study-quiz panel">
           <div class="study-quiz-bar">
             <label for="study-question">Question</label>
@@ -166,10 +165,7 @@
     }, { capture: true, signal });
     showQuestion(current, false);
     return () => listeners.abort();
-    };
   }
-  const practice = quiz(questions, false);
-  const exercises = quiz(CIStudy.questions, true);
 
   const topics = [
     {
@@ -225,7 +221,7 @@
   function notes(el) {
     el.innerHTML = `
       <section class="study-page study-notes">
-        <header class="study-heading"><h1>Method notes</h1><a class="ci-switch" href="#downloads">All lecture downloads →</a></header>
+        <header class="study-heading"><h1>Method notes</h1></header>
         <div class="study-note-list">
           ${topics.map(topic => `
             <details class="study-topic">
@@ -258,5 +254,5 @@
     return () => {};
   }
 
-  window.StudyLab = { mount(el, id) { if (id === 'exercises') return exercises(el); return id === 'practice' ? practice(el) : notes(el); } };
+  window.StudyLab = { mount(el, id) { return id === 'practice' ? practice(el) : notes(el); } };
 })();

@@ -21,16 +21,9 @@
     return `<a class="lesson-card card-${id}" href="#${id}"><div class="tile-figure"><svg viewBox="0 0 274 88" aria-hidden="true">${mini[id]}</svg></div><div class="tile-copy"><span class="tile-tag">${tag}</span><h3>${title}</h3><p>${sub}</p><span class="tile-arrow" aria-hidden="true">${arrow}</span></div></a>`;
   }
   function mount(el){
-    el.innerHTML=`<section class="home-hero"><div class="hero-copy"><p class="course-line"><i></i>TUM · Transport models and statistics</p><h1>Which way is<br><em>downhill?</em></h1><p class="hero-deck"><strong>FDSA and SPSA</strong> learn by trying small changes. Start with a ball on a hill. Which way would you move it?</p><div class="home-actions"><a class="btn primary" href="#fdsa">Try FDSA ${arrow}</a><a class="btn" href="#compare">Compare methods</a></div><div class="byline"><img src="__OPT_PORTRAIT__" width="54" height="62" alt="Sketch of Ioannis Tzachristas by Vletsas"><div><strong>Ioannis Tzachristas</strong><span>Technical University of Munich · Sketch by Vletsas</span></div></div></div>
+    el.innerHTML=`<section class="home-hero"><div class="hero-copy"><p class="course-line"><i></i>TUM · Transportation model calibration</p><h1>Which way is<br><em>downhill?</em></h1><p class="hero-deck"><strong>FDSA and SPSA</strong> learn by trying small changes. Start with a ball on a hill. Which way would you move it?</p><div class="home-actions"><a class="btn primary" href="#fdsa">Try FDSA ${arrow}</a><a class="btn" href="#compare">Compare methods</a></div><div class="byline"><img src="__OPT_PORTRAIT__" width="54" height="62" alt="Sketch of Ioannis Tzachristas by Vletsas"><div><strong>Ioannis Tzachristas</strong><span>Technical University of Munich · Sketch by Vletsas</span></div></div></div>
     <div class="hill-card"><div class="hill-header"><h2>Move the ball</h2><span data-hill="count">0 moves</span></div><figure class="hill-figure" data-hill="graph"></figure><div class="hill-controls"><div role="group" aria-label="Choose a direction"><button type="button" class="hill-command" data-dir="-1">← Go left</button><button type="button" class="hill-command" data-dir="1">Go right →</button></div><button type="button" class="hill-reset" data-hill="reset">Reset</button></div><p data-hill="status" class="hill-status" role="status"></p><div class="hill-demo" data-hill="demo"></div></div></section>
-    <section class="ci-feature" aria-label="Confidence intervals">
-      <svg viewBox="0 0 185 92" aria-hidden="true"><path d="M99 3v86" stroke="currentColor" stroke-dasharray="4 3"/>
-      ${[84,110,93,52,120,94].map((x,i)=>`<g transform="translate(${x} ${11+i*14})" fill="${i===3?'var(--orange)':'var(--teal)'}"><rect x="-31" y="-1" width="62" height="2"/><circle r="4"/></g>`).join('')}</svg>
-      <div><h2><a href="#confidence">Confidence intervals</a></h2>
-      <p>Ask 100 people. Ask another 100. How often does your interval catch the true average?</p></div>
-      <div class="controls"><a class="btn primary" href="#confidence">Try it ${arrow}</a><a class="btn" href="#exercises">Exercises</a></div>
-    </section>
-    <section class="catalog" id="experiments"><div class="catalog-head"><h2>Optimization experiments</h2><span>Each demo runs for 45 seconds.</span></div><div class="lesson-cards">${entries.map(tile).join('')}</div></section>`;
+    <section class="catalog" id="experiments"><div class="catalog-head"><h2>Experiments</h2><span>Each demo runs for 45 seconds.</span></div><div class="lesson-cards">${entries.map(tile).join('')}</div></section>`;
     const get=s=>el.querySelector(`[data-hill="${s}"]`);
     // At every half-step the height is a whole number, including zero at the bottom.
     const value=x=>{const steps=2*Math.abs(x-1);return steps*(steps+1)/2;};
