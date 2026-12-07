@@ -2,8 +2,8 @@
   'use strict';
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
   const here=__dirname,src=path.join(here,'src');
-  const scriptNames=['ui.js','search-math.js','search.js','traffic.js','study.js','home.js','app.js'];
-  const styleNames=['main.css','home.css','search.css','traffic.css','study.css'];
+  const scriptNames=['ui.js','search-math.js','search.js','traffic.js','ci-study.js','coverage.js','normal.js','cases.js','planner.js','study.js','home.js','app.js'];
+  const styleNames=['main.css','home.css','search.css','traffic.css','study.css','confidence.css','coverage.css','cases.css','planner.css'];
   const portrait='data:image/png;base64,'+fs.readFileSync(path.join(here,'assets','vletsas.png')).toString('base64');
   const scripts=scriptNames.map(name=>{
     const code=fs.readFileSync(path.join(src,name),'utf8').replace('__OPT_PORTRAIT__',()=>portrait);

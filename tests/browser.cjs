@@ -50,22 +50,61 @@
     await route('practice','[data-study-form]');await page.getByLabel('Left',{exact:true}).check();
     await page.locator('[type=submit]').click();await expectText('[data-study-score]',/^1 of 8/);
     await route('notes','[data-study-file]');assert.equal(await page.locator('[data-study-file]').count(),2);
+    const statistics = [['confidence','[data-cov=count]'],['normal','[data-normal=plot]'],['cases','[data-case=result]'],['planner','[data-plan=result]']];
+    await page.locator('.main-nav a[href="#confidence"]').click();
+    await expectText('[data-cov=count]', /19.*20/);
+    await shot('confidence');
+    await page.locator('[data-cov=many]').click();
+    await expectText('[data-cov=count]', /120/);
+    await page.locator('.ci-tabs a[href="#normal"]').click();
+    await expectText('[data-normal=answer]', /90.88/);
+    await shot('normal');
+    await page.locator('[data-view=middle]').click();
+    await expectText('[data-normal=answer]', /14.12.*25.88/);
+    await page.locator('[data-view=mean]').click();
+    await expectText('[data-normal=meaning]', /0.75/);
+    await route('cases','[data-case=result]');
+    await expectText('[data-case=result]', /2.14/);
+    await page.locator('[data-case-id="1"]').click();
+    await expectText('[data-case=result]', /59.8/);
+    await page.locator('[data-case-id="2"]').click();
+    await expectText('[data-case=result]', /43.9/);
+    await shot('cases');
+    await route('planner','[data-plan=result]');
+    await expectText('[data-plan=result]', /69/);
+    await page.locator('[data-plan=modes]').click();
+    await expectText('[data-plan=result]', /2.?305/);
+    await shot('planner');
+    await route('exercises','[data-study-form]');
+    await page.locator('[data-study-select]').selectOption('10');
+    await page.locator('input[type=number]').fill('37');
+    await page.locator('[type=submit]').click();
+    await expectText('[data-study-score]',/^1 of 12/);
+    await shot('exercises');
+    await route('downloads','.ci-library');
+    assert.equal(await page.locator('.ci-library a[download][href]').count(),5);
+    await shot('downloads');
     await page.clock.install();
-    for(const [id,ready] of [['home','.hill-card'],['fdsa','[data-search=map]'],['spsa','[data-search=map]'],['compare','[data-search=chart]'],['traffic','[data-tl=gate]'],['gains','[data-tl=bowl]']]){
+    for(const [id,ready] of [...statistics,['home','.hill-card'],['fdsa','[data-search=map]'],['spsa','[data-search=map]'],['compare','[data-search=chart]'],['traffic','[data-tl=gate]'],['gains','[data-tl=bowl]']]){
       await route(id,ready);await page.locator('.demo-button').click();await page.clock.fastForward(7000);
       await page.locator('.demo-button').click();const frozen=await page.locator('.demo-clock').innerText();await page.clock.fastForward(3000);assert.equal(await page.locator('.demo-clock').innerText(),frozen);
       await page.locator('.demo-button').click();await page.clock.fastForward(40000);
       await expectText('.demo-button',/Replay/);await expectText('.demo-clock',/45 \/ 45/);
-      if(id!=='home')assert.ok(await page.locator('.intro-formula').evaluate(x=>x.open));
+      if(id!=='home')assert.ok(await page.locator('.lesson-intro details.intro-formula').evaluate(x=>x.open));
     }
     await page.locator('#theme').click();await page.locator('#present').click();assert.ok(await page.locator('html').evaluate(x=>x.classList.contains('dark')&&x.classList.contains('present')));
     await shot('dark-projection');await page.locator('#present').click();await page.locator('#theme').click();
     await page.setViewportSize({width:360,height:800});
+    for(const [id,ready] of [...statistics,['downloads','.ci-library'],['exercises','[data-study-form]']]){
+      await route(id,ready);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile overflow at '+id);
+      await shot('phone-'+id);
+    }
     for(const [id,ready] of [['home','.hill-card'],['fdsa','[data-search=map]'],['spsa','[data-search=map]'],['compare','[data-search=chart]'],['traffic','[data-tl=gate]'],['gains','[data-tl=bowl]'],['notes','[data-study-file]'],['practice','[data-study-form]']]){
       await route(id,ready);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile overflow at '+id);
       if(id==='home'||id==='spsa')await shot('mobile-'+id);
     }
     assert.deepEqual(errors,[]);
-    console.log('Verified navigation, measurements and steps, equal budgets, both calibration inputs, quiz feedback, all six 45-second demos with pause/replay, theme, projection and all mobile routes.');
+    console.log('Verified both topics, quizzes, five material links, ten demo routes with pause/replay, theme, projection and mobile views.');
   }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

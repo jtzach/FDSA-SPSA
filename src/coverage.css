@@ -1,0 +1,30 @@
+.cov-lab figure svg { display:block; width:100%; }
+.cov-grid { align-items:stretch; }
+.cov-grid figure { margin:0 auto; max-width:590px; }
+.cov-small,.cov-clt figcaption { font-size:.9rem; color:var(--muted); }
+.cov-key { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:.55rem 0; font-size:.88rem; font-weight:650; color:var(--teal); }
+.cov-key span+span { color:var(--orange); }
+.cov-actions { display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; }
+.cov-settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.cov-settings label { display:flex; flex-direction:column; justify-content:space-between; gap:.4rem; font-size:.93rem; font-weight:600; }
+.cov-settings select { width:100%; height:42px; }
+.cov-score { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem .8rem; padding:1rem; background:var(--tint); color:var(--teal); border-radius:8px; font-variant-numeric:tabular-nums; }
+.cov-score strong { font:400 clamp(1.9rem,3.2vw,3.25rem)/1.08 var(--serif); letter-spacing:-.045em; }
+.cov-score span { font-size:.96rem; font-weight:600; }
+.cov-details { margin-top:auto; border-top:1px solid var(--line); padding-top:.85rem; font-size:.94rem; }
+.cov-details summary { font-weight:650; color:var(--teal); }
+.cov-details p { margin-top:.65rem; max-width:90ch; }
+.cov-clt { margin-top:18px; }
+.cov-clt>p { max-width:96ch; margin:.8rem 0 1.2rem; }
+.cov-clt figure { padding:1rem; background:var(--soft); border-radius:8px; }
+.cov-clt .lesson-grid { align-items:stretch; }
+.cov-clt svg { margin-block:.6rem; }
+.cov-clt figcaption strong { color:var(--ink); }
+@media (max-width:520px) {
+  .cov-key { font-size:.82rem; gap:.3rem .65rem; }
+  .cov-settings { gap:.6rem; }
+  .cov-lab .controls { gap:.45rem; }
+  .cov-lab .controls .btn { padding-inline:.63rem; }
+  .cov-clt figure { padding:.75rem; }
+  .cov-lab figure svg text { font-size:18px; }
+}
